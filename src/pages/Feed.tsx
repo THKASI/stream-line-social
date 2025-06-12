@@ -43,6 +43,7 @@ const Feed = () => {
           table: 'posts'
         },
         () => {
+          console.log('New post detected, refreshing feed');
           fetchPosts();
         }
       )
@@ -55,6 +56,7 @@ const Feed = () => {
 
   const fetchPosts = async () => {
     try {
+      console.log('Fetching posts...');
       const { data, error } = await supabase
         .from('posts')
         .select(`
@@ -69,7 +71,12 @@ const Feed = () => {
         .order('created_at', { ascending: false })
         .limit(20);
 
-      if (error) throw error;
+      if (error) {
+        console.error('Error fetching posts:', error);
+        throw error;
+      }
+      
+      console.log('Posts fetched:', data);
       setPosts(data || []);
     } catch (error) {
       console.error('Error fetching posts:', error);
@@ -79,6 +86,7 @@ const Feed = () => {
   };
 
   const handlePostCreated = () => {
+    console.log('Post created, refreshing feed');
     fetchPosts();
   };
 

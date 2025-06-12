@@ -10,7 +10,7 @@ interface Profile {
   bio?: string;
   avatar_url?: string;
   cover_image_url?: string;
-  current_mood: string;
+  current_mood: 'happy' | 'excited' | 'calm' | 'thoughtful' | 'stressed' | 'sad' | 'angry' | 'playful' | 'grateful' | 'creative';
   invisible_mode: boolean;
   dark_mode: boolean;
   created_at: string;
@@ -41,18 +41,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     // Set up auth state listener
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (event, session) => {
+        console.log('Auth state changed:', event, session);
         setSession(session);
         setUser(session?.user ?? null);
         
         if (session?.user) {
           // Fetch user profile
-          const { data: profileData } = await supabase
+          const { data: profileData, error } = await supabase
             .from('profiles')
             .select('*')
             .eq('id', session.user.id)
             .single();
           
-          setProfile(profileData);
+          if (error) {
+            console.error('Error fetching profile:', error);
+          } else {
+            setProfile(profileData);
+          }
         } else {
           setProfile(null);
         }
@@ -63,6 +68,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     // Check for existing session
     supabase.auth.getSession().then(({ data: { session } }) => {
+      console.log('Existing session:', session);
       setSession(session);
       setUser(session?.user ?? null);
       if (!session) {
@@ -76,10 +82,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const login = async (email: string, password: string) => {
     setIsLoading(true);
     try {
+      console.log('Attempting login with:', email);
       const { error } = await supabase.auth.signInWithPassword({
         email,
         password,
       });
+      
+      if (error) {
+        console.error('Login error:', error);
+      } else {
+        console.log('Login successful');
+      }
+      
       return { error };
     } finally {
       setIsLoading(false);
@@ -89,6 +103,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const register = async (email: string, password: string, username: string, displayName: string) => {
     setIsLoading(true);
     try {
+      console.log('Attempting registration:', { email, username, displayName });
       const redirectUrl = `${window.location.origin}/`;
       
       const { error } = await supabase.auth.signUp({
@@ -102,6 +117,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           }
         }
       });
+      
+      if (error) {
+        console.error('Registration error:', error);
+      } else {
+        console.log('Registration successful');
+      }
+      
       return { error };
     } finally {
       setIsLoading(false);
@@ -109,11 +131,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const logout = async () => {
+    console.log('Logging out');
     await supabase.auth.signOut();
   };
 
   const updateProfile = async (profileData: Partial<Profile>) => {
     if (user) {
+      console.log('Updating profile:', profileData);
       const { error } = await supabase
         .from('profiles')
         .update(profileData)
@@ -121,6 +145,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       
       if (!error && profile) {
         setProfile({ ...profile, ...profileData });
+        console.log('Profile updated successfully');
+      } else if (error) {
+        console.error('Profile update error:', error);
       }
     }
   };

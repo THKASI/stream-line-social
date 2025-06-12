@@ -1,231 +1,208 @@
 
+import { useState, useEffect } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
 import Layout from '@/components/Layout';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { useAuth } from '@/contexts/AuthContext';
-import { useToast } from '@/hooks/use-toast';
-import { useState } from 'react';
-import { User, Mail, Shield, Bell, Palette } from 'lucide-react';
+import { Switch } from '@/components/ui/switch';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Separator } from '@/components/ui/separator';
+import { toast } from 'sonner';
 
 const Settings = () => {
-  const { user, updateUser } = useAuth();
-  const { toast } = useToast();
-  
+  const { profile, updateProfile, logout } = useAuth();
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
-    displayName: user?.displayName || '',
-    username: user?.username || '',
-    email: user?.email || '',
-    bio: user?.bio || '',
+    display_name: '',
+    username: '',
+    bio: '',
+    dark_mode: false,
+    invisible_mode: false,
   });
 
-  const [isLoading, setIsLoading] = useState(false);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
-      ...prev,
-      [e.target.name]: e.target.value
-    }));
-  };
+  useEffect(() => {
+    if (profile) {
+      setFormData({
+        display_name: profile.display_name || '',
+        username: profile.username || '',
+        bio: profile.bio || '',
+        dark_mode: profile.dark_mode || false,
+        invisible_mode: profile.invisible_mode || false,
+      });
+    }
+  }, [profile]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoading(true);
+    setLoading(true);
 
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      updateUser({
-        displayName: formData.displayName,
-        username: formData.username,
-        email: formData.email,
-        bio: formData.bio,
-      });
-
-      toast({
-        title: "Profile updated!",
-        description: "Your profile has been successfully updated.",
-      });
+      await updateProfile(formData);
+      toast.success('Profile updated successfully');
     } catch (error) {
-      toast({
-        title: "Update failed",
-        description: "Something went wrong. Please try again.",
-        variant: "destructive",
-      });
+      console.error('Error updating profile:', error);
+      toast.error('Failed to update profile');
     } finally {
-      setIsLoading(false);
+      setLoading(false);
     }
   };
 
-  const settingsSections = [
-    {
-      icon: User,
-      title: 'Profile',
-      description: 'Update your personal information',
-      active: true
-    },
-    {
-      icon: Shield,
-      title: 'Privacy & Security',
-      description: 'Manage your privacy settings',
-      active: false
-    },
-    {
-      icon: Bell,
-      title: 'Notifications',
-      description: 'Configure notification preferences',
-      active: false
-    },
-    {
-      icon: Palette,
-      title: 'Appearance',
-      description: 'Customize your app experience',
-      active: false
-    }
-  ];
+  const handleInputChange = (field: string, value: any) => {
+    setFormData(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  if (!profile) {
+    return (
+      <Layout>
+        <div className="container mx-auto px-4 py-6 max-w-2xl">
+          <div className="animate-pulse">
+            <div className="h-8 bg-gray-300 rounded mb-4"></div>
+            <div className="h-64 bg-gray-300 rounded"></div>
+          </div>
+        </div>
+      </Layout>
+    );
+  }
 
   return (
     <Layout>
-      <div className="max-w-4xl mx-auto p-4">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-          {/* Sidebar */}
-          <div className="lg:col-span-1">
-            <div className="glass rounded-2xl p-6">
-              <h2 className="text-xl font-semibold mb-4">Settings</h2>
-              <nav className="space-y-2">
-                {settingsSections.map((section, index) => {
-                  const Icon = section.icon;
-                  return (
-                    <div
-                      key={index}
-                      className={`flex items-center p-3 rounded-lg cursor-pointer transition-colors ${
-                        section.active
-                          ? 'bg-primary text-primary-foreground'
-                          : 'hover:bg-accent'
-                      }`}
-                    >
-                      <Icon className="h-5 w-5 mr-3" />
-                      <div>
-                        <p className="font-medium">{section.title}</p>
-                        <p className={`text-xs ${section.active ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>
-                          {section.description}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </nav>
-            </div>
-          </div>
+      <div className="container mx-auto px-4 py-6 max-w-2xl space-y-6">
+        <div>
+          <h1 className="text-3xl font-bold">Settings</h1>
+          <p className="text-muted-foreground">Manage your account settings and preferences.</p>
+        </div>
 
-          {/* Main Content */}
-          <div className="lg:col-span-3">
-            <div className="glass rounded-2xl p-6">
-              <h1 className="text-2xl font-bold mb-6">Profile Settings</h1>
-              
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Avatar Section */}
-                <div className="flex items-center space-x-6">
-                  <img
-                    src={user?.avatar}
-                    alt={user?.displayName}
-                    className="w-20 h-20 rounded-full"
-                  />
-                  <div>
-                    <Button variant="outline" size="sm">
-                      Change Avatar
-                    </Button>
-                    <p className="text-sm text-muted-foreground mt-1">
-                      JPG, PNG or GIF. Max size 2MB.
-                    </p>
-                  </div>
-                </div>
+        {/* Profile Settings */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Profile</CardTitle>
+            <CardDescription>
+              Update your profile information and how others see you on Bondle.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="flex items-center gap-4">
+                <Avatar className="w-20 h-20">
+                  <AvatarImage src={profile.avatar_url || ''} />
+                  <AvatarFallback className="text-lg">
+                    {profile.display_name?.charAt(0) || 'U'}
+                  </AvatarFallback>
+                </Avatar>
+                <Button variant="outline" type="button">
+                  Change Avatar
+                </Button>
+              </div>
 
-                {/* Form Fields */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <Label htmlFor="displayName">Display Name</Label>
-                    <Input
-                      id="displayName"
-                      name="displayName"
-                      value={formData.displayName}
-                      onChange={handleChange}
-                      className="glass"
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="username">Username</Label>
-                    <Input
-                      id="username"
-                      name="username"
-                      value={formData.username}
-                      onChange={handleChange}
-                      className="glass"
-                    />
-                  </div>
-                </div>
-
+              <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
+                  <Label htmlFor="display_name">Display Name</Label>
                   <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="glass"
+                    id="display_name"
+                    value={formData.display_name}
+                    onChange={(e) => handleInputChange('display_name', e.target.value)}
+                    placeholder="Your display name"
                   />
                 </div>
-
                 <div className="space-y-2">
-                  <Label htmlFor="bio">Bio</Label>
-                  <Textarea
-                    id="bio"
-                    name="bio"
-                    value={formData.bio}
-                    onChange={handleChange}
-                    rows={4}
-                    className="glass resize-none"
-                    placeholder="Tell us about yourself..."
+                  <Label htmlFor="username">Username</Label>
+                  <Input
+                    id="username"
+                    value={formData.username}
+                    onChange={(e) => handleInputChange('username', e.target.value)}
+                    placeholder="Your username"
                   />
-                </div>
-
-                {/* Save Button */}
-                <div className="flex justify-end">
-                  <Button type="submit" disabled={isLoading}>
-                    {isLoading ? (
-                      <div className="flex items-center">
-                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                        Saving...
-                      </div>
-                    ) : (
-                      'Save Changes'
-                    )}
-                  </Button>
-                </div>
-              </form>
-            </div>
-
-            {/* Additional Settings */}
-            <div className="glass rounded-2xl p-6 mt-6">
-              <h2 className="text-lg font-semibold mb-4 text-destructive">Danger Zone</h2>
-              <div className="space-y-4">
-                <div className="border border-destructive/20 rounded-lg p-4">
-                  <h3 className="font-medium mb-2">Delete Account</h3>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    Permanently delete your account and all associated data. This action cannot be undone.
-                  </p>
-                  <Button variant="destructive" size="sm">
-                    Delete Account
-                  </Button>
                 </div>
               </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="bio">Bio</Label>
+                <Textarea
+                  id="bio"
+                  value={formData.bio}
+                  onChange={(e) => handleInputChange('bio', e.target.value)}
+                  placeholder="Tell us about yourself..."
+                  className="min-h-[100px]"
+                />
+              </div>
+
+              <Button type="submit" disabled={loading}>
+                {loading ? 'Saving...' : 'Save Changes'}
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
+
+        {/* Privacy Settings */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Privacy</CardTitle>
+            <CardDescription>
+              Control your privacy and how you appear to others.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="space-y-0.5">
+                <Label>Invisible Mode</Label>
+                <p className="text-sm text-muted-foreground">
+                  Browse anonymously without others seeing your activity
+                </p>
+              </div>
+              <Switch
+                checked={formData.invisible_mode}
+                onCheckedChange={(checked) => handleInputChange('invisible_mode', checked)}
+              />
             </div>
-          </div>
-        </div>
+          </CardContent>
+        </Card>
+
+        {/* Appearance Settings */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Appearance</CardTitle>
+            <CardDescription>
+              Customize how Bondle looks and feels.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="space-y-0.5">
+                <Label>Dark Mode</Label>
+                <p className="text-sm text-muted-foreground">
+                  Switch between light and dark themes
+                </p>
+              </div>
+              <Switch
+                checked={formData.dark_mode}
+                onCheckedChange={(checked) => handleInputChange('dark_mode', checked)}
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        <Separator />
+
+        {/* Danger Zone */}
+        <Card className="border-destructive">
+          <CardHeader>
+            <CardTitle className="text-destructive">Danger Zone</CardTitle>
+            <CardDescription>
+              Irreversible and destructive actions.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button variant="destructive" onClick={logout}>
+              Sign Out
+            </Button>
+          </CardContent>
+        </Card>
       </div>
     </Layout>
   );

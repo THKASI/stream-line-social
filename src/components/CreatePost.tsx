@@ -1,140 +1,104 @@
 
 import { useState } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { useAuth } from '@/contexts/AuthContext';
-import { Image, X } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { ImageIcon, Loader2 } from 'lucide-react';
+import MoodSelector from './MoodSelector';
+import { toast } from 'sonner';
 
 interface CreatePostProps {
-  onPost: (content: string, image?: string) => void;
+  onPostCreated: () => void;
 }
 
-const CreatePost: React.FC<CreatePostProps> = ({ onPost }) => {
+const CreatePost: React.FC<CreatePostProps> = ({ onPostCreated }) => {
+  const { profile } = useAuth();
   const [content, setContent] = useState('');
-  const [image, setImage] = useState<string>('');
+  const [selectedMood, setSelectedMood] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const { user } = useAuth();
-  const { toast } = useToast();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    if (!content.trim()) {
-      toast({
-        title: "Content required",
-        description: "Please write something before posting.",
-        variant: "destructive",
-      });
-      return;
-    }
+    if (!content.trim() && !selectedMood) return;
 
     setIsLoading(true);
-    
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 500));
-      onPost(content, image || undefined);
+      const { error } = await supabase
+        .from('posts')
+        .insert({
+          content: content.trim(),
+          mood: selectedMood,
+          post_type: 'text'
+        });
+
+      if (error) throw error;
+
       setContent('');
-      setImage('');
-      
-      toast({
-        title: "Post created!",
-        description: "Your post has been shared successfully.",
-      });
+      setSelectedMood(null);
+      toast.success('Post created successfully!');
+      onPostCreated();
     } catch (error) {
-      toast({
-        title: "Failed to create post",
-        description: "Something went wrong. Please try again.",
-        variant: "destructive",
-      });
+      console.error('Error creating post:', error);
+      toast.error('Failed to create post');
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      // In a real app, you'd upload to a service like AWS S3
-      // For demo, we'll use a placeholder
-      const imageUrl = 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=500&h=300&fit=crop';
-      setImage(imageUrl);
-    }
-  };
+  if (!profile) return null;
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="flex items-start space-x-3">
-        <img
-          src={user?.avatar}
-          alt={user?.displayName}
-          className="w-10 h-10 rounded-full"
-        />
-        <div className="flex-1">
+    <Card>
+      <CardHeader className="pb-4">
+        <div className="flex items-center gap-3">
+          <Avatar>
+            <AvatarImage src={profile.avatar_url || ''} />
+            <AvatarFallback>{profile.display_name?.charAt(0) || 'U'}</AvatarFallback>
+          </Avatar>
+          <div>
+            <p className="font-medium">{profile.display_name}</p>
+            <p className="text-sm text-muted-foreground">@{profile.username}</p>
+          </div>
+        </div>
+      </CardHeader>
+      
+      <CardContent>
+        <form onSubmit={handleSubmit} className="space-y-4">
           <Textarea
+            placeholder="What's on your mind?"
             value={content}
             onChange={(e) => setContent(e.target.value)}
-            placeholder="What's happening?"
-            className="glass border-0 resize-none text-lg placeholder:text-muted-foreground"
-            rows={3}
+            className="min-h-[100px] resize-none border-0 focus-visible:ring-0 text-lg"
           />
-        </div>
-      </div>
-
-      {image && (
-        <div className="relative">
-          <img
-            src={image}
-            alt="Upload preview"
-            className="w-full rounded-xl object-cover max-h-64"
-          />
-          <Button
-            type="button"
-            variant="secondary"
+          
+          <MoodSelector
+            selectedMood={selectedMood}
+            onMoodSelect={setSelectedMood}
             size="sm"
-            onClick={() => setImage('')}
-            className="absolute top-2 right-2"
-          >
-            <X className="h-4 w-4" />
-          </Button>
-        </div>
-      )}
-
-      <div className="flex items-center justify-between">
-        <div className="flex items-center space-x-2">
-          <label htmlFor="image-upload">
-            <Button type="button" variant="ghost" size="sm" asChild>
-              <span className="cursor-pointer">
-                <Image className="h-4 w-4" />
-              </span>
-            </Button>
-          </label>
-          <input
-            id="image-upload"
-            type="file"
-            accept="image/*"
-            onChange={handleImageUpload}
-            className="hidden"
+            showLabel={false}
           />
-        </div>
-
-        <Button
-          type="submit"
-          disabled={!content.trim() || isLoading}
-          className="px-8"
-        >
-          {isLoading ? (
-            <div className="flex items-center">
-              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-              Posting...
-            </div>
-          ) : (
-            'Post'
-          )}
-        </Button>
-      </div>
-    </form>
+          
+          <div className="flex items-center justify-between pt-4 border-t">
+            <Button variant="ghost" size="sm" type="button">
+              <ImageIcon className="w-4 h-4 mr-2" />
+              Photo
+            </Button>
+            
+            <Button 
+              type="submit" 
+              disabled={(!content.trim() && !selectedMood) || isLoading}
+              className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600"
+            >
+              {isLoading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+              Post
+            </Button>
+          </div>
+        </form>
+      </CardContent>
+    </Card>
   );
 };
 
