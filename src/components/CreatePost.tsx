@@ -14,10 +14,12 @@ interface CreatePostProps {
   onPostCreated: () => void;
 }
 
+type MoodType = 'happy' | 'excited' | 'calm' | 'thoughtful' | 'stressed' | 'sad' | 'angry' | 'playful' | 'grateful' | 'creative';
+
 const CreatePost: React.FC<CreatePostProps> = ({ onPostCreated }) => {
   const { profile } = useAuth();
   const [content, setContent] = useState('');
-  const [selectedMood, setSelectedMood] = useState<string | null>(null);
+  const [selectedMood, setSelectedMood] = useState<MoodType | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -29,9 +31,9 @@ const CreatePost: React.FC<CreatePostProps> = ({ onPostCreated }) => {
       const { error } = await supabase
         .from('posts')
         .insert({
-          content: content.trim(),
+          content: content.trim() || null,
           mood: selectedMood,
-          post_type: 'text'
+          post_type: 'text' as const
         });
 
       if (error) throw error;

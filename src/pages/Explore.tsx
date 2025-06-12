@@ -9,50 +9,52 @@ import { useState } from 'react';
 const Explore = () => {
   const [searchQuery, setSearchQuery] = useState('');
   
+  // Mock data in the correct format for PostCard component
   const [trendingPosts] = useState([
     {
       id: '1',
-      user: {
-        id: '2',
-        username: 'techguru',
-        displayName: 'Tech Guru',
-        avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=techguru'
-      },
       content: 'The future of AI is here! Just tried the latest language model and I\'m blown away by its capabilities. 🤖 #AI #Technology',
-      image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=500&h=300&fit=crop',
-      likes: 342,
-      comments: 56,
-      timestamp: new Date(Date.now() - 1000 * 60 * 15),
-      isLiked: false
+      media_urls: ['https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=500&h=300&fit=crop'],
+      post_type: 'text',
+      mood: 'excited',
+      likes_count: 342,
+      comments_count: 56,
+      created_at: new Date(Date.now() - 1000 * 60 * 15).toISOString(),
+      profiles: {
+        username: 'techguru',
+        display_name: 'Tech Guru',
+        avatar_url: 'https://api.dicebear.com/7.x/avataaars/svg?seed=techguru'
+      }
     },
     {
       id: '2',
-      user: {
-        id: '3',
-        username: 'designpro',
-        displayName: 'Design Pro',
-        avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=designpro'
-      },
       content: 'New design trends for 2024! Minimalism is making a comeback with bold typography. What\'s your favorite trend? ✨ #Design #Trends2024',
-      likes: 189,
-      comments: 23,
-      timestamp: new Date(Date.now() - 1000 * 60 * 45),
-      isLiked: true
+      media_urls: [],
+      post_type: 'text',
+      mood: 'creative',
+      likes_count: 189,
+      comments_count: 23,
+      created_at: new Date(Date.now() - 1000 * 60 * 45).toISOString(),
+      profiles: {
+        username: 'designpro',
+        display_name: 'Design Pro',
+        avatar_url: 'https://api.dicebear.com/7.x/avataaars/svg?seed=designpro'
+      }
     },
     {
       id: '3',
-      user: {
-        id: '4',
-        username: 'foodie_chef',
-        displayName: 'Foodie Chef',
-        avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=foodiechef'
-      },
       content: 'Just finished cooking this amazing pasta dish! The secret is in the sauce 👨‍🍳 Recipe in the comments! #Cooking #Food',
-      image: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=500&h=300&fit=crop',
-      likes: 267,
-      comments: 34,
-      timestamp: new Date(Date.now() - 1000 * 60 * 120),
-      isLiked: false
+      media_urls: ['https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=500&h=300&fit=crop'],
+      post_type: 'image',
+      mood: 'happy',
+      likes_count: 267,
+      comments_count: 34,
+      created_at: new Date(Date.now() - 1000 * 60 * 120).toISOString(),
+      profiles: {
+        username: 'foodie_chef',
+        display_name: 'Foodie Chef',
+        avatar_url: 'https://api.dicebear.com/7.x/avataaars/svg?seed=foodiechef'
+      }
     }
   ]);
 
@@ -94,10 +96,6 @@ const Explore = () => {
     { tag: '#Food', posts: '3.2K' }
   ]);
 
-  const handleLike = (postId: string) => {
-    console.log('Liked post:', postId);
-  };
-
   const handleFollow = (userId: string) => {
     console.log('Followed user:', userId);
   };
@@ -129,7 +127,6 @@ const Explore = () => {
                   <PostCard
                     key={post.id}
                     post={post}
-                    onLike={handleLike}
                   />
                 ))}
               </div>
