@@ -22,6 +22,10 @@ const CreatePost: React.FC<CreatePostProps> = ({ onPostCreated }) => {
   const [selectedMood, setSelectedMood] = useState<MoodType | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
+  const handleMoodSelect = (mood: string) => {
+    setSelectedMood(mood as MoodType);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!content.trim() && !selectedMood) return;
@@ -78,7 +82,7 @@ const CreatePost: React.FC<CreatePostProps> = ({ onPostCreated }) => {
           
           <MoodSelector
             selectedMood={selectedMood}
-            onMoodSelect={setSelectedMood}
+            onMoodSelect={handleMoodSelect}
             size="sm"
             showLabel={false}
           />
