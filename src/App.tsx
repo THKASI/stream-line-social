@@ -14,6 +14,11 @@ import Explore from "./pages/Explore";
 import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
 import ProtectedRoute from "./components/ProtectedRoute";
+import RippleHome from "./pages/RippleHome";
+import RippleKindness from "./pages/RippleKindness";
+import RippleCreate from "./pages/RippleCreate";
+import RippleProfile from "./pages/RippleProfile";
+import GuestLogin from "./pages/GuestLogin";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -35,6 +40,15 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/guest-login" element={<GuestLogin />} />
+            
+            {/* Ripple App Routes */}
+            <Route path="/ripple" element={<RippleHome />} />
+            <Route path="/ripple/kindness" element={<RippleKindness />} />
+            <Route path="/ripple/create" element={<RippleCreate />} />
+            <Route path="/ripple/profile" element={<RippleProfile />} />
+            
+            {/* Legacy Routes */}
             <Route path="/feed" element={
               <ProtectedRoute>
                 <Feed />

@@ -2,47 +2,11 @@
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Heart, Users, MessageCircle, Sparkles, Moon, Sun } from 'lucide-react';
+import { Heart, Users, MessageCircle, Sparkles, Moon, Sun, Gift } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const Index = () => {
   const { isAuthenticated } = useAuth();
-
-  if (isAuthenticated) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 dark:from-gray-900 dark:via-purple-900 dark:to-blue-900">
-        <div className="container mx-auto px-4 py-16 text-center">
-          <div className="max-w-4xl mx-auto">
-            <div className="flex items-center justify-center gap-3 mb-8">
-              <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
-                <Heart className="w-6 h-6 text-white" />
-              </div>
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                Bondle
-              </h1>
-            </div>
-            
-            <p className="text-xl text-gray-600 dark:text-gray-300 mb-8">
-              Welcome back! Ready to bond through moments, moods, and messages?
-            </p>
-            
-            <div className="grid md:grid-cols-2 gap-4 mb-8">
-              <Link to="/feed">
-                <Button size="lg" className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600">
-                  Go to Feed
-                </Button>
-              </Link>
-              <Link to="/explore">
-                <Button size="lg" variant="outline" className="w-full">
-                  Explore
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 dark:from-gray-900 dark:via-purple-900 dark:to-blue-900">
@@ -62,6 +26,33 @@ const Index = () => {
             <br />
             The social app that understands your emotions.
           </p>
+
+          {/* New Ripple App Preview */}
+          <div className="mb-12 p-8 bg-gradient-to-r from-pink-100 to-purple-100 dark:from-pink-900/20 dark:to-purple-900/20 rounded-3xl border-2 border-pink-200 dark:border-pink-800">
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <div className="w-12 h-12 bg-gradient-to-r from-pink-400 to-purple-400 rounded-full flex items-center justify-center">
+                <Gift className="w-6 h-6 text-white" />
+              </div>
+              <h2 className="text-3xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
+                Introducing Ripple
+              </h2>
+            </div>
+            <p className="text-lg mb-6 text-gray-700 dark:text-gray-300">
+              Our new wholesome social app focused on spreading kindness and positivity! 🌊
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link to="/ripple">
+                <Button size="lg" className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600">
+                  Try Ripple Now
+                </Button>
+              </Link>
+              <Link to="/guest-login">
+                <Button size="lg" variant="outline">
+                  Quick Guest Start
+                </Button>
+              </Link>
+            </div>
+          </div>
           
           <div className="grid md:grid-cols-3 gap-8 mb-12">
             <Card className="border-none shadow-lg bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm">
@@ -108,18 +99,33 @@ const Index = () => {
           </div>
           
           <div className="space-y-4">
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/register">
-                <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600">
-                  Join Bondle
-                </Button>
-              </Link>
-              <Link to="/login">
-                <Button size="lg" variant="outline" className="w-full sm:w-auto">
-                  Sign In
-                </Button>
-              </Link>
-            </div>
+            {isAuthenticated ? (
+              <div className="grid md:grid-cols-2 gap-4 mb-8">
+                <Link to="/feed">
+                  <Button size="lg" className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600">
+                    Go to Feed
+                  </Button>
+                </Link>
+                <Link to="/explore">
+                  <Button size="lg" variant="outline" className="w-full">
+                    Explore
+                  </Button>
+                </Link>
+              </div>
+            ) : (
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Link to="/register">
+                  <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600">
+                    Join Bondle
+                  </Button>
+                </Link>
+                <Link to="/login">
+                  <Button size="lg" variant="outline" className="w-full sm:w-auto">
+                    Sign In
+                  </Button>
+                </Link>
+              </div>
+            )}
             
             <p className="text-sm text-gray-500 dark:text-gray-400">
               Start bonding through moments, moods, and messages today.
