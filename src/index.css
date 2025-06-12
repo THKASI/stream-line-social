@@ -3,75 +3,61 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Ripple app design system */
+/* Ripple app design system - Cozy & Cute */
 
 @layer base {
   :root {
-    --background: 253 245 230; /* warm cream */
-    --foreground: 45 55 72; /* soft dark gray */
+    --background: 252 248 242; /* warm cream */
+    --foreground: 63 63 70; /* soft charcoal */
 
-    --card: 255 251 235; /* slightly warmer white */
-    --card-foreground: 45 55 72;
+    --card: 255 250 245; /* slightly warmer white */
+    --card-foreground: 63 63 70;
 
-    --popover: 255 251 235;
-    --popover-foreground: 45 55 72;
+    --popover: 255 250 245;
+    --popover-foreground: 63 63 70;
 
-    --primary: 244 114 182; /* soft pink */
+    --primary: 251 113 133; /* blush pink */
     --primary-foreground: 255 255 255;
 
-    --secondary: 196 181 253; /* soft purple */
-    --secondary-foreground: 45 55 72;
+    --secondary: 147 197 253; /* sky blue */
+    --secondary-foreground: 63 63 70;
 
-    --muted: 229 231 235; /* light gray */
-    --muted-foreground: 107 114 128;
+    --muted: 241 245 249; /* light gray */
+    --muted-foreground: 100 116 139;
 
-    --accent: 167 243 208; /* soft mint green */
-    --accent-foreground: 45 55 72;
+    --accent: 167 243 208; /* mint green */
+    --accent-foreground: 63 63 70;
 
     --destructive: 248 113 113; /* soft red */
     --destructive-foreground: 255 255 255;
 
-    --border: 229 231 235;
-    --input: 229 231 235;
-    --ring: 244 114 182;
+    --border: 226 232 240;
+    --input: 226 232 240;
+    --ring: 251 113 133;
 
-    --radius: 1rem; /* extra rounded */
-
-    /* Ripple custom gradients */
-    --gradient-sunset: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
-    --gradient-ocean: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
-    --gradient-forest: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
-    --gradient-sky: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+    --radius: 1.5rem; /* extra rounded for cozy feel */
   }
 
   .dark {
-    --background: 30 41 59; /* dark slate */
+    --background: 15 23 42; /* soft dark */
     --foreground: 248 250 252;
-
-    --card: 39 39 42; /* zinc 800 */
+    --card: 30 41 59;
     --card-foreground: 248 250 252;
-
-    --popover: 39 39 42;
+    --popover: 30 41 59;
     --popover-foreground: 248 250 252;
-
-    --primary: 244 114 182;
-    --primary-foreground: 39 39 42;
-
-    --secondary: 63 63 70; /* zinc 700 */
+    --primary: 251 113 133;
+    --primary-foreground: 30 41 59;
+    --secondary: 71 85 105;
     --secondary-foreground: 248 250 252;
-
-    --muted: 63 63 70;
-    --muted-foreground: 161 161 170;
-
+    --muted: 71 85 105;
+    --muted-foreground: 148 163 184;
     --accent: 167 243 208;
-    --accent-foreground: 39 39 42;
-
+    --accent-foreground: 30 41 59;
     --destructive: 248 113 113;
     --destructive-foreground: 248 250 252;
-
-    --border: 63 63 70;
-    --input: 63 63 70;
-    --ring: 244 114 182;
+    --border: 71 85 105;
+    --input: 71 85 105;
+    --ring: 251 113 133;
   }
 
   * {
@@ -81,55 +67,63 @@
   body {
     @apply bg-background text-foreground;
     background: 
-      radial-gradient(circle at 20% 80%, rgba(244, 114, 182, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 20% 80%, rgba(251, 113, 133, 0.1) 0%, transparent 50%),
       radial-gradient(circle at 80% 20%, rgba(167, 243, 208, 0.1) 0%, transparent 50%),
-      radial-gradient(circle at 40% 40%, rgba(196, 181, 253, 0.1) 0%, transparent 50%);
+      radial-gradient(circle at 40% 40%, rgba(147, 197, 253, 0.1) 0%, transparent 50%);
     min-height: 100vh;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+    font-variation-settings: 'opsz' 32;
   }
 
+  /* Cozy glassmorphism cards */
   .ripple-card {
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 1.5rem;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    box-shadow: 
+      0 8px 32px rgba(251, 113, 133, 0.1),
+      0 2px 8px rgba(0, 0, 0, 0.05);
   }
 
   .ripple-gradient-text {
-    background: linear-gradient(135deg, #f472b6, #a855f7, #06b6d4);
+    background: linear-gradient(135deg, #fb7185, #93c5fd, #a7f3d0);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
+  /* Gentle animations */
   .ripple-hover {
-    transition: all 0.3s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .ripple-hover:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 40px rgba(244, 114, 182, 0.2);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 
+      0 12px 40px rgba(251, 113, 133, 0.15),
+      0 4px 12px rgba(0, 0, 0, 0.1);
   }
 
   .ripple-bounce {
-    animation: ripple-bounce 2s infinite;
+    animation: ripple-bounce 2s infinite ease-in-out;
   }
 
   @keyframes ripple-bounce {
     0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-    40% { transform: translateY(-10px); }
-    60% { transform: translateY(-5px); }
+    40% { transform: translateY(-8px); }
+    60% { transform: translateY(-4px); }
   }
 
   .ripple-pulse {
-    animation: ripple-pulse 2s infinite;
+    animation: ripple-pulse 3s infinite ease-in-out;
   }
 
   @keyframes ripple-pulse {
-    0% { box-shadow: 0 0 0 0 rgba(244, 114, 182, 0.4); }
-    70% { box-shadow: 0 0 0 10px rgba(244, 114, 182, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(244, 114, 182, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.3); }
+    70% { box-shadow: 0 0 0 12px rgba(251, 113, 133, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0); }
   }
 
   .ripple-float {
@@ -138,26 +132,26 @@
 
   @keyframes ripple-float {
     0%, 100% { transform: translateY(0px) rotate(0deg); }
-    33% { transform: translateY(-10px) rotate(1deg); }
-    66% { transform: translateY(5px) rotate(-1deg); }
+    33% { transform: translateY(-8px) rotate(0.5deg); }
+    66% { transform: translateY(4px) rotate(-0.5deg); }
   }
-}
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
 
-::-webkit-scrollbar-track {
-  background: rgba(229, 231, 235, 0.5);
-  border-radius: 1rem;
-}
+  ::-webkit-scrollbar-track {
+    background: rgba(241, 245, 249, 0.5);
+    border-radius: 1rem;
+  }
 
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #f472b6, #a855f7);
-  border-radius: 1rem;
-}
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #fb7185, #93c5fd);
+    border-radius: 1rem;
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, #ec4899, #9333ea);
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #f43f5e, #60a5fa);
+  }
 }

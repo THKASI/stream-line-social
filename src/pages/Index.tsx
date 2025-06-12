@@ -1,135 +1,134 @@
 
-import { useAuth } from '@/contexts/AuthContext';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Heart, Users, MessageCircle, Sparkles, Moon, Sun, Gift } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Card, CardContent } from '@/components/ui/card';
+import { Heart, Sparkles, Users, Shield, Star } from 'lucide-react';
 
 const Index = () => {
-  const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+
+  const features = [
+    {
+      icon: '💝',
+      title: 'Ripple Kindness',
+      description: 'Send anonymous kind notes and watch positivity spread through our community'
+    },
+    {
+      icon: '🌊',
+      title: 'Safe & Cozy',
+      description: 'A wholesome space designed for all ages with focus on mental wellbeing'
+    },
+    {
+      icon: '✨',
+      title: 'Creative Expression',
+      description: 'Share photos, videos, thoughts, and art in a supportive environment'
+    },
+    {
+      icon: '🏆',
+      title: 'Celebrate Growth',
+      description: 'Earn badges for spreading kindness, not for likes or follower counts'
+    }
+  ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 dark:from-gray-900 dark:via-purple-900 dark:to-blue-900">
-      <div className="container mx-auto px-4 py-16">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="flex items-center justify-center gap-3 mb-8">
-            <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
-              <Heart className="w-8 h-8 text-white" />
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <div className="relative overflow-hidden">
+        <div className="max-w-4xl mx-auto px-4 py-16 text-center">
+          {/* Main Logo & Title */}
+          <div className="mb-8">
+            <div className="flex items-center justify-center gap-4 mb-6">
+              <div className="w-20 h-20 ripple-card flex items-center justify-center ripple-bounce">
+                <Heart className="w-10 h-10 text-primary" />
+              </div>
+              <div>
+                <h1 className="text-6xl font-bold ripple-gradient-text mb-2">Ripple</h1>
+                <p className="text-xl text-muted-foreground">Spread kindness, one ripple at a time 🌊</p>
+              </div>
             </div>
-            <h1 className="text-5xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-              Bondle
-            </h1>
           </div>
-          
-          <p className="text-xl text-gray-600 dark:text-gray-300 mb-12">
-            Bond through moments, moods, and messages. 
-            <br />
-            The social app that understands your emotions.
-          </p>
 
-          {/* New Ripple App Preview */}
-          <div className="mb-12 p-8 bg-gradient-to-r from-pink-100 to-purple-100 dark:from-pink-900/20 dark:to-purple-900/20 rounded-3xl border-2 border-pink-200 dark:border-pink-800">
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <div className="w-12 h-12 bg-gradient-to-r from-pink-400 to-purple-400 rounded-full flex items-center justify-center">
-                <Gift className="w-6 h-6 text-white" />
-              </div>
-              <h2 className="text-3xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
-                Introducing Ripple
-              </h2>
-            </div>
-            <p className="text-lg mb-6 text-gray-700 dark:text-gray-300">
-              Our new wholesome social app focused on spreading kindness and positivity! 🌊
+          {/* Description */}
+          <div className="max-w-2xl mx-auto mb-12">
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              A wholesome social media experience that puts kindness first. Share moments, 
+              spread joy, and build meaningful connections in our cozy community designed for all ages.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/ripple">
-                <Button size="lg" className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600">
-                  Try Ripple Now
-                </Button>
-              </Link>
-              <Link to="/guest-login">
-                <Button size="lg" variant="outline">
-                  Quick Guest Start
-                </Button>
-              </Link>
-            </div>
           </div>
-          
-          <div className="grid md:grid-cols-3 gap-8 mb-12">
-            <Card className="border-none shadow-lg bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm">
-              <CardHeader>
-                <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Sparkles className="w-6 h-6 text-purple-600 dark:text-purple-400" />
-                </div>
-                <CardTitle className="text-purple-600 dark:text-purple-400">MoodMesh</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription>
-                  Share your mood, visualize your emotional timeline, and connect with others who feel the same way.
-                </CardDescription>
-              </CardContent>
-            </Card>
+
+          {/* Action Buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+            <Button 
+              onClick={() => navigate('/guest-login')}
+              className="h-14 px-8 rounded-2xl bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-lg font-medium ripple-pulse"
+              size="lg"
+            >
+              <Star className="w-5 h-5 mr-2" />
+              Try as Guest 🌟
+            </Button>
             
-            <Card className="border-none shadow-lg bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm">
-              <CardHeader>
-                <div className="w-12 h-12 bg-pink-100 dark:bg-pink-900 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Users className="w-6 h-6 text-pink-600 dark:text-pink-400" />
-                </div>
-                <CardTitle className="text-pink-600 dark:text-pink-400">Bond Circles</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription>
-                  Create intimate spaces with your closest friends for private sharing and deeper connections.
-                </CardDescription>
-              </CardContent>
-            </Card>
-            
-            <Card className="border-none shadow-lg bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm">
-              <CardHeader>
-                <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <MessageCircle className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-                </div>
-                <CardTitle className="text-blue-600 dark:text-blue-400">Real-time Chat</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription>
-                  Instant messaging with voice notes, emoji reactions, and typing indicators.
-                </CardDescription>
-              </CardContent>
-            </Card>
+            <Button 
+              variant="outline"
+              onClick={() => navigate('/register')}
+              className="h-14 px-8 rounded-2xl border-2 text-lg font-medium"
+              size="lg"
+            >
+              <Users className="w-5 h-5 mr-2" />
+              Create Account
+            </Button>
           </div>
-          
-          <div className="space-y-4">
-            {isAuthenticated ? (
-              <div className="grid md:grid-cols-2 gap-4 mb-8">
-                <Link to="/feed">
-                  <Button size="lg" className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600">
-                    Go to Feed
-                  </Button>
-                </Link>
-                <Link to="/explore">
-                  <Button size="lg" variant="outline" className="w-full">
-                    Explore
-                  </Button>
-                </Link>
+
+          {/* Features Grid */}
+          <div className="grid md:grid-cols-2 gap-6 mb-16">
+            {features.map((feature, index) => (
+              <Card key={index} className="ripple-card ripple-hover">
+                <CardContent className="p-8 text-center">
+                  <div className="text-4xl mb-4">{feature.icon}</div>
+                  <h3 className="text-xl font-semibold mb-3">{feature.title}</h3>
+                  <p className="text-muted-foreground">{feature.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* Values Section */}
+          <Card className="ripple-card max-w-3xl mx-auto">
+            <CardContent className="p-8">
+              <div className="flex items-center justify-center gap-3 mb-6">
+                <Shield className="w-8 h-8 text-accent" />
+                <h2 className="text-2xl font-bold">Our Promise</h2>
               </div>
-            ) : (
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link to="/register">
-                  <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600">
-                    Join Bondle
-                  </Button>
-                </Link>
-                <Link to="/login">
-                  <Button size="lg" variant="outline" className="w-full sm:w-auto">
-                    Sign In
-                  </Button>
-                </Link>
+              <div className="grid sm:grid-cols-3 gap-6 text-center">
+                <div>
+                  <div className="text-2xl mb-2">🔒</div>
+                  <h4 className="font-medium mb-2">Privacy First</h4>
+                  <p className="text-sm text-muted-foreground">Your data stays yours, always</p>
+                </div>
+                <div>
+                  <div className="text-2xl mb-2">🌱</div>
+                  <h4 className="font-medium mb-2">Positive Growth</h4>
+                  <p className="text-sm text-muted-foreground">Focus on wellbeing, not metrics</p>
+                </div>
+                <div>
+                  <div className="text-2xl mb-2">🤝</div>
+                  <h4 className="font-medium mb-2">Inclusive Community</h4>
+                  <p className="text-sm text-muted-foreground">Welcome for everyone, always</p>
+                </div>
               </div>
-            )}
-            
-            <p className="text-sm text-gray-500 dark:text-gray-400">
-              Start bonding through moments, moods, and messages today.
-            </p>
+            </CardContent>
+          </Card>
+
+          {/* Quick Access to Existing App */}
+          <div className="mt-12 text-center">
+            <p className="text-muted-foreground mb-4">Already exploring Ripple?</p>
+            <Button 
+              variant="outline"
+              onClick={() => navigate('/ripple')}
+              className="rounded-2xl"
+            >
+              <Sparkles className="w-4 h-4 mr-2" />
+              Continue to Ripple
+            </Button>
           </div>
         </div>
       </div>

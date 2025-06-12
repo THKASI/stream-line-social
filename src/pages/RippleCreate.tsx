@@ -1,192 +1,323 @@
 
 import { useState } from 'react';
-import { Camera, Image, Smile, Tag, Send } from 'lucide-react';
+import { Camera, Video, Type, Heart, Image, Smile, MapPin, Tag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Textarea } from '@/components/ui/textarea';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import RippleNavigation from '@/components/RippleNavigation';
-import { useNavigate } from 'react-router-dom';
 
 const moods = [
-  { emoji: '😊', name: 'happy', color: 'bg-yellow-100 text-yellow-800' },
-  { emoji: '🧘‍♀️', name: 'peaceful', color: 'bg-green-100 text-green-800' },
-  { emoji: '🤩', name: 'excited', color: 'bg-purple-100 text-purple-800' },
-  { emoji: '🙏', name: 'grateful', color: 'bg-pink-100 text-pink-800' },
-  { emoji: '🧸', name: 'cozy', color: 'bg-orange-100 text-orange-800' },
-  { emoji: '🎨', name: 'creative', color: 'bg-blue-100 text-blue-800' },
+  { emoji: '😊', label: 'Happy' },
+  { emoji: '🌟', label: 'Excited' },
+  { emoji: '😌', label: 'Peaceful' },
+  { emoji: '💕', label: 'Loved' },
+  { emoji: '🌸', label: 'Grateful' },
+  { emoji: '🦋', label: 'Free' },
+  { emoji: '🌈', label: 'Hopeful' },
+  { emoji: '✨', label: 'Magical' },
+  { emoji: '🌻', label: 'Bright' },
+  { emoji: '🍀', label: 'Lucky' },
+  { emoji: '🌙', label: 'Dreamy' },
+  { emoji: '💫', label: 'Inspired' }
+];
+
+const suggestedTags = [
+  'nature', 'selfcare', 'creativity', 'friendship', 'gratitude', 
+  'adventure', 'cozy', 'mindfulness', 'art', 'books', 'music', 'pets'
 ];
 
 const RippleCreate = () => {
-  const navigate = useNavigate();
+  const [postType, setPostType] = useState<'text' | 'photo' | 'video' | 'kindness'>('text');
   const [content, setContent] = useState('');
-  const [selectedMood, setSelectedMood] = useState<string | null>(null);
+  const [selectedMood, setSelectedMood] = useState('');
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const [customTag, setCustomTag] = useState('');
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
 
-  const handleImageSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        setSelectedImage(e.target?.result as string);
-      };
-      reader.readAsDataURL(file);
+  const handleTagToggle = (tag: string) => {
+    setSelectedTags(prev => 
+      prev.includes(tag) 
+        ? prev.filter(t => t !== tag)
+        : [...prev, tag]
+    );
+  };
+
+  const handleAddCustomTag = () => {
+    if (customTag.trim() && !selectedTags.includes(customTag.trim().toLowerCase())) {
+      setSelectedTags(prev => [...prev, customTag.trim().toLowerCase()]);
+      setCustomTag('');
     }
   };
 
-  const handlePost = async () => {
-    if (!content.trim() && !selectedImage) return;
-    
-    setIsLoading(true);
-    
-    // Mock posting delay
-    setTimeout(() => {
-      console.log('Posting:', { content, mood: selectedMood, image: selectedImage });
-      setIsLoading(false);
-      navigate('/ripple');
-    }, 1000);
+  const handlePost = () => {
+    const postData = {
+      type: postType,
+      content,
+      mood: selectedMood,
+      tags: selectedTags,
+      image: selectedImage
+    };
+    console.log('Creating post:', postData);
+    // Reset form
+    setContent('');
+    setSelectedMood('');
+    setSelectedTags([]);
+    setSelectedImage(null);
   };
 
-  return (
-    <div className="min-h-screen pb-20">
-      {/* Header */}
-      <header className="sticky top-0 z-40 ripple-card m-4 mb-6">
-        <div className="p-6 text-center">
-          <h1 className="text-2xl font-bold ripple-gradient-text">Create Post</h1>
-          <p className="text-muted-foreground">Share your moment with the world</p>
-        </div>
-      </header>
+  const guestData = JSON.parse(localStorage.getItem('ripple_guest') || '{}');
 
-      <div className="max-w-2xl mx-auto px-4 space-y-6">
-        {/* Main Create Card */}
+  return (
+    <div className="min-h-screen bg-background pb-24">
+      {/* Header */}
+      <div className="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-border/50">
+        <div className="max-w-2xl mx-auto px-4 py-6">
+          <div className="text-center">
+            <h1 className="text-3xl font-bold ripple-gradient-text">Create & Share</h1>
+            <p className="text-muted-foreground mt-1">Express yourself and spread positivity ✨</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-2xl mx-auto px-4 py-6 space-y-6">
+        {/* Post Type Selection */}
         <Card className="ripple-card">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Smile className="w-5 h-5 text-primary" />
-              What's on your mind?
-            </CardTitle>
+            <CardTitle className="text-lg">What would you like to share?</CardTitle>
           </CardHeader>
-          
-          <CardContent className="space-y-6">
-            {/* Text Content */}
-            <Textarea
-              placeholder="Share something that makes you smile..."
-              value={content}
-              onChange={(e) => setContent(e.target.value)}
-              className="rounded-xl border-2 resize-none min-h-[120px]"
-              rows={4}
-            />
+          <CardContent>
+            <div className="grid grid-cols-2 gap-3">
+              <Button
+                variant={postType === 'text' ? 'default' : 'outline'}
+                className="h-16 rounded-2xl flex-col gap-2"
+                onClick={() => setPostType('text')}
+              >
+                <Type className="w-5 h-5" />
+                <span className="text-sm">Text Post</span>
+              </Button>
+              <Button
+                variant={postType === 'photo' ? 'default' : 'outline'}
+                className="h-16 rounded-2xl flex-col gap-2"
+                onClick={() => setPostType('photo')}
+              >
+                <Camera className="w-5 h-5" />
+                <span className="text-sm">Photo</span>
+              </Button>
+              <Button
+                variant={postType === 'video' ? 'default' : 'outline'}
+                className="h-16 rounded-2xl flex-col gap-2"
+                onClick={() => setPostType('video')}
+              >
+                <Video className="w-5 h-5" />
+                <span className="text-sm">Video</span>
+              </Button>
+              <Button
+                variant={postType === 'kindness' ? 'default' : 'outline'}
+                className="h-16 rounded-2xl flex-col gap-2"
+                onClick={() => setPostType('kindness')}
+              >
+                <Heart className="w-5 h-5" />
+                <span className="text-sm">Kindness</span>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
 
-            {/* Image Preview */}
-            {selectedImage && (
-              <div className="relative rounded-xl overflow-hidden">
-                <img 
-                  src={selectedImage} 
-                  alt="Selected content" 
-                  className="w-full h-64 object-cover"
-                />
-                <Button
-                  onClick={() => setSelectedImage(null)}
-                  variant="destructive"
-                  size="sm"
-                  className="absolute top-2 right-2 rounded-full"
-                >
-                  ✕
-                </Button>
+        {/* Content Creation */}
+        <Card className="ripple-card">
+          <CardContent className="p-6 space-y-6">
+            {/* Image Upload for Photo Posts */}
+            {postType === 'photo' && (
+              <div className="space-y-3">
+                <label className="text-sm font-medium">Add Your Photo</label>
+                <div className="border-2 border-dashed border-muted rounded-2xl p-8 text-center hover:border-primary/50 transition-colors">
+                  <Image className="w-8 h-8 mx-auto mb-2 text-muted-foreground" />
+                  <p className="text-sm text-muted-foreground mb-3">
+                    Drag & drop your photo here, or click to browse
+                  </p>
+                  <Button variant="outline" size="sm">
+                    Choose Photo
+                  </Button>
+                </div>
               </div>
             )}
 
-            {/* Media Options */}
-            <div className="flex gap-3">
-              <div className="relative">
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={handleImageSelect}
-                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                  id="image-upload"
-                />
-                <Button variant="outline" className="rounded-xl">
-                  <Image className="w-4 h-4 mr-2" />
-                  Photo
-                </Button>
+            {/* Video Upload for Video Posts */}
+            {postType === 'video' && (
+              <div className="space-y-3">
+                <label className="text-sm font-medium">Add Your Video</label>
+                <div className="border-2 border-dashed border-muted rounded-2xl p-8 text-center hover:border-primary/50 transition-colors">
+                  <Video className="w-8 h-8 mx-auto mb-2 text-muted-foreground" />
+                  <p className="text-sm text-muted-foreground mb-3">
+                    Share a video moment (max 60 seconds)
+                  </p>
+                  <Button variant="outline" size="sm">
+                    Choose Video
+                  </Button>
+                </div>
               </div>
-              
-              <Button variant="outline" className="rounded-xl" disabled>
-                <Camera className="w-4 h-4 mr-2" />
-                Camera
-              </Button>
+            )}
+
+            {/* Content Input */}
+            <div className="space-y-3">
+              <label className="text-sm font-medium">
+                {postType === 'kindness' ? 'Your Kindness Message' : 'Caption'}
+              </label>
+              <textarea
+                placeholder={
+                  postType === 'kindness' 
+                    ? "Share some encouragement and positivity... 💕"
+                    : postType === 'text'
+                    ? "What's on your mind? Share your thoughts, feelings, or discoveries... ✨"
+                    : "Tell us about this moment... 🌟"
+                }
+                value={content}
+                onChange={(e) => setContent(e.target.value)}
+                className="w-full h-32 p-4 rounded-2xl border-2 border-muted bg-card/50 backdrop-blur-sm resize-none text-base"
+                maxLength={500}
+              />
+              <p className="text-xs text-muted-foreground text-right">
+                {content.length}/500 characters
+              </p>
             </div>
 
             {/* Mood Selection */}
-            <div>
-              <label className="text-sm font-medium mb-3 block">How are you feeling?</label>
-              <div className="grid grid-cols-3 gap-3">
+            <div className="space-y-3">
+              <label className="text-sm font-medium">How are you feeling? (optional)</label>
+              <div className="grid grid-cols-6 gap-3">
                 {moods.map((mood) => (
                   <button
-                    key={mood.name}
-                    onClick={() => setSelectedMood(selectedMood === mood.name ? null : mood.name)}
-                    className={`p-3 rounded-xl border-2 transition-all hover:scale-105 ${
-                      selectedMood === mood.name
-                        ? 'border-primary bg-primary/10'
-                        : 'border-muted hover:border-primary/50'
+                    key={mood.label}
+                    onClick={() => setSelectedMood(selectedMood === mood.emoji ? '' : mood.emoji)}
+                    className={`aspect-square rounded-2xl text-2xl hover:scale-110 transition-all ${
+                      selectedMood === mood.emoji
+                        ? 'bg-primary/20 ring-2 ring-primary'
+                        : 'bg-muted/50 hover:bg-muted'
                     }`}
+                    title={mood.label}
                   >
-                    <div className="text-2xl mb-1">{mood.emoji}</div>
-                    <div className="text-sm font-medium capitalize">{mood.name}</div>
+                    {mood.emoji}
                   </button>
                 ))}
               </div>
+              {selectedMood && (
+                <p className="text-sm text-center text-muted-foreground">
+                  Feeling {moods.find(m => m.emoji === selectedMood)?.label} {selectedMood}
+                </p>
+              )}
             </div>
 
-            {/* Selected Mood Preview */}
-            {selectedMood && (
-              <div className="flex items-center gap-2">
-                <span>Mood:</span>
-                <Badge className={moods.find(m => m.name === selectedMood)?.color}>
-                  {moods.find(m => m.name === selectedMood)?.emoji} {selectedMood}
-                </Badge>
+            {/* Tags */}
+            <div className="space-y-3">
+              <label className="text-sm font-medium">Add Tags (optional)</label>
+              <div className="flex flex-wrap gap-2 mb-3">
+                {suggestedTags.map((tag) => (
+                  <Button
+                    key={tag}
+                    variant={selectedTags.includes(tag) ? 'default' : 'outline'}
+                    size="sm"
+                    className="rounded-full h-8 text-xs"
+                    onClick={() => handleTagToggle(tag)}
+                  >
+                    #{tag}
+                  </Button>
+                ))}
               </div>
-            )}
+              
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  placeholder="Add custom tag..."
+                  value={customTag}
+                  onChange={(e) => setCustomTag(e.target.value)}
+                  className="flex-1 h-10 px-3 rounded-2xl border border-muted bg-card/50 text-sm"
+                  onKeyPress={(e) => e.key === 'Enter' && handleAddCustomTag()}
+                />
+                <Button 
+                  onClick={handleAddCustomTag}
+                  disabled={!customTag.trim()}
+                  size="sm"
+                  className="rounded-2xl"
+                >
+                  <Tag className="w-4 h-4" />
+                </Button>
+              </div>
 
-            {/* Post Button */}
-            <Button
-              onClick={handlePost}
-              disabled={(!content.trim() && !selectedImage) || isLoading}
-              className="w-full rounded-xl bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90"
-              size="lg"
-            >
-              {isLoading ? (
-                <div className="flex items-center gap-2">
-                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                  Posting...
+              {selectedTags.length > 0 && (
+                <div className="flex flex-wrap gap-2 mt-3">
+                  {selectedTags.map((tag) => (
+                    <Badge 
+                      key={tag} 
+                      variant="secondary" 
+                      className="cursor-pointer"
+                      onClick={() => handleTagToggle(tag)}
+                    >
+                      #{tag} ×
+                    </Badge>
+                  ))}
                 </div>
-              ) : (
-                <>
-                  <Send className="w-4 h-4 mr-2" />
-                  Share Your Ripple
-                </>
               )}
-            </Button>
+            </div>
           </CardContent>
         </Card>
 
-        {/* Tips Card */}
-        <Card className="ripple-card">
-          <CardContent className="p-4">
-            <h3 className="font-medium mb-2 flex items-center gap-2">
-              <Tag className="w-4 h-4 text-accent" />
-              Ripple Tips
-            </h3>
-            <ul className="text-sm text-muted-foreground space-y-1">
-              <li>• Share positive moments and kind thoughts</li>
-              <li>• Use moods to express how you're feeling</li>
-              <li>• Add photos to make your posts more engaging</li>
-              <li>• Remember: kindness creates the biggest ripples! 🌊</li>
-            </ul>
-          </CardContent>
-        </Card>
+        {/* Preview */}
+        {(content || selectedMood || selectedTags.length > 0) && (
+          <Card className="ripple-card">
+            <CardHeader>
+              <CardTitle className="text-lg">Preview</CardTitle>
+              <CardDescription>How your post will look</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center text-lg">
+                    {guestData.avatar || '🌟'}
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-medium">{guestData.nickname || 'You'}</span>
+                      {selectedMood && <span className="text-lg">{selectedMood}</span>}
+                    </div>
+                    <span className="text-sm text-muted-foreground">Just now</span>
+                  </div>
+                </div>
+                
+                {content && (
+                  <div className={postType === 'kindness' ? 
+                    "bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl p-4 border border-primary/20" :
+                    ""
+                  }>
+                    <p className={postType === 'kindness' ? "italic text-center" : ""}>
+                      {postType === 'kindness' ? `"${content}"` : content}
+                    </p>
+                  </div>
+                )}
+
+                {selectedTags.length > 0 && (
+                  <div className="flex flex-wrap gap-1">
+                    {selectedTags.map((tag) => (
+                      <span key={tag} className="text-xs text-primary">
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Post Button */}
+        <Button
+          onClick={handlePost}
+          disabled={!content.trim()}
+          className="w-full h-12 rounded-2xl bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-lg font-medium"
+          size="lg"
+        >
+          <Heart className="w-5 h-5 mr-2" />
+          Share with the World 🌍
+        </Button>
       </div>
 
       <RippleNavigation />

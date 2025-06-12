@@ -1,221 +1,281 @@
 
 import { useState } from 'react';
-import { Heart, Send, Gift, Sparkles, Star, RefreshCw } from 'lucide-react';
+import { Heart, Send, Sparkles, Gift, Star, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Textarea } from '@/components/ui/textarea';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import RippleNavigation from '@/components/RippleNavigation';
 
-const kindStickers = ['💝', '🌟', '🌈', '🦋', '🌸', '☀️', '🍀', '💫'];
 const kindnessTemplates = [
-  "You are enough, just as you are ✨",
-  "Your kindness makes the world brighter 🌟", 
-  "Thank you for being you 💖",
-  "You have something special to offer the world 🌈",
-  "Your smile can change someone's entire day 😊",
-  "You are loved and valued 💝"
+  "You are braver than you believe! 💪",
+  "Your smile lights up the world! ✨",
+  "You make a difference just by being you! 🌟",
+  "Someone is thinking of you today! 💭",
+  "You are enough, exactly as you are! 🌸",
+  "Your kindness creates ripples of joy! 🌊"
+];
+
+const kindnessStickers = [
+  '💝', '🌟', '🌈', '🦋', '🌸', '💫', '🌙', '☀️',
+  '🌺', '🍀', '🌻', '🎈', '🎀', '💕', '✨', '🌿'
+];
+
+const receivedKindness = [
+  {
+    id: '1',
+    message: "Your posts always brighten my day! Keep spreading joy! 🌻",
+    stickers: ['🌻', '✨'],
+    timestamp: '2 hours ago',
+    canRipple: true
+  },
+  {
+    id: '2',
+    message: "Thank you for being such a positive presence in this community! 💖",
+    stickers: ['💖', '🌟'],
+    timestamp: '1 day ago',
+    canRipple: true
+  },
+  {
+    id: '3',
+    message: "Your creativity inspires me every day! Never stop creating! 🎨",
+    stickers: ['🎨', '🌈'],
+    timestamp: '3 days ago',
+    canRipple: false
+  }
 ];
 
 const RippleKindness = () => {
+  const [selectedTab, setSelectedTab] = useState<'send' | 'received'>('send');
   const [kindnessMessage, setKindnessMessage] = useState('');
-  const [selectedSticker, setSelectedSticker] = useState('💝');
-  const [receivedKindness, setReceivedKindness] = useState([
-    {
-      id: '1',
-      message: 'You are doing amazing today! Keep shining bright! ✨',
-      sticker: '⭐',
-      timeAgo: '2 hours ago',
-      ripples: 15
-    },
-    {
-      id: '2', 
-      message: 'Your creativity inspires others to dream bigger 🎨',
-      sticker: '🌈',
-      timeAgo: '1 day ago',
-      ripples: 23
-    },
-    {
-      id: '3',
-      message: 'Thank you for spreading joy wherever you go! 🌻',
-      sticker: '☀️',
-      timeAgo: '3 days ago',
-      ripples: 8
-    }
-  ]);
+  const [selectedStickers, setSelectedStickers] = useState<string[]>([]);
+  const [isAnonymous, setIsAnonymous] = useState(true);
 
-  const [kindnessStats] = useState({
-    sent: 47,
-    received: 12,
-    rippled: 156
-  });
+  const handleStickerToggle = (sticker: string) => {
+    setSelectedStickers(prev => 
+      prev.includes(sticker) 
+        ? prev.filter(s => s !== sticker)
+        : [...prev, sticker]
+    );
+  };
 
-  const sendKindness = () => {
-    if (kindnessMessage.trim()) {
-      // In a real app, this would send to the backend
-      console.log('Sending kindness:', { message: kindnessMessage, sticker: selectedSticker });
+  const handleSendKindness = () => {
+    if (kindnessMessage.trim() || selectedStickers.length > 0) {
+      console.log('Sending kindness:', { kindnessMessage, selectedStickers, isAnonymous });
       setKindnessMessage('');
-      alert('Your kindness has been sent anonymously! 💝');
+      setSelectedStickers([]);
+      // Show success message
     }
+  };
+
+  const handleRippleForward = (kindnessId: string) => {
+    console.log('Rippling forward:', kindnessId);
   };
 
   const useTemplate = (template: string) => {
     setKindnessMessage(template);
   };
 
-  const rippleForward = (kindnessId: string) => {
-    console.log('Rippling forward:', kindnessId);
-    alert('Kindness rippled forward! 🌊');
-  };
-
   return (
-    <div className="min-h-screen pb-20">
+    <div className="min-h-screen bg-background pb-24">
       {/* Header */}
-      <header className="sticky top-0 z-40 ripple-card m-4 mb-6">
-        <div className="p-6 text-center">
-          <div className="flex items-center justify-center gap-3 mb-2">
-            <div className="w-10 h-10 ripple-card flex items-center justify-center ripple-pulse">
-              <Gift className="w-5 h-5 text-primary" />
+      <div className="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-border/50">
+        <div className="max-w-2xl mx-auto px-4 py-6">
+          <div className="text-center">
+            <div className="flex items-center justify-center gap-3 mb-2">
+              <div className="w-12 h-12 ripple-card flex items-center justify-center ripple-pulse">
+                <Heart className="w-6 h-6 text-primary" />
+              </div>
+              <h1 className="text-3xl font-bold ripple-gradient-text">Ripple Kindness</h1>
             </div>
-            <h1 className="text-2xl font-bold ripple-gradient-text">Ripple Kindness</h1>
+            <p className="text-muted-foreground">Spread anonymous kindness and watch it ripple through the world 🌊</p>
           </div>
-          <p className="text-muted-foreground">Spread anonymous kindness that ripples across the world</p>
         </div>
-      </header>
+      </div>
 
-      <div className="max-w-2xl mx-auto px-4 space-y-6">
-        {/* Stats Cards */}
-        <div className="grid grid-cols-3 gap-3">
-          <Card className="ripple-card text-center">
-            <CardContent className="p-4">
-              <div className="text-2xl font-bold text-primary">{kindnessStats.sent}</div>
-              <div className="text-sm text-muted-foreground">Sent</div>
-            </CardContent>
-          </Card>
-          <Card className="ripple-card text-center">
-            <CardContent className="p-4">
-              <div className="text-2xl font-bold text-accent">{kindnessStats.received}</div>
-              <div className="text-sm text-muted-foreground">Received</div>
-            </CardContent>
-          </Card>
-          <Card className="ripple-card text-center">
-            <CardContent className="p-4">
-              <div className="text-2xl font-bold text-secondary">{kindnessStats.rippled}</div>
-              <div className="text-sm text-muted-foreground">Rippled</div>
-            </CardContent>
-          </Card>
+      <div className="max-w-2xl mx-auto px-4 py-6">
+        {/* Tab Navigation */}
+        <div className="flex gap-2 mb-6">
+          <Button
+            variant={selectedTab === 'send' ? 'default' : 'outline'}
+            className="flex-1 rounded-2xl h-12"
+            onClick={() => setSelectedTab('send')}
+          >
+            <Send className="w-4 h-4 mr-2" />
+            Send Kindness
+          </Button>
+          <Button
+            variant={selectedTab === 'received' ? 'default' : 'outline'}
+            className="flex-1 rounded-2xl h-12"
+            onClick={() => setSelectedTab('received')}
+          >
+            <Gift className="w-4 h-4 mr-2" />
+            Received
+          </Button>
         </div>
 
-        {/* Send Kindness */}
-        <Card className="ripple-card">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Heart className="w-5 h-5 text-primary" />
-              Send Anonymous Kindness
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {/* Quick Templates */}
-            <div>
-              <label className="text-sm font-medium mb-2 block">Quick Kind Messages:</label>
-              <div className="grid grid-cols-1 gap-2">
-                {kindnessTemplates.map((template, index) => (
-                  <Button
-                    key={index}
-                    variant="outline"
-                    size="sm"
-                    onClick={() => useTemplate(template)}
-                    className="text-left justify-start h-auto p-3 rounded-xl border-2 hover:border-primary/50"
-                  >
-                    {template}
-                  </Button>
-                ))}
-              </div>
-            </div>
-
-            {/* Custom Message */}
-            <div>
-              <label className="text-sm font-medium mb-2 block">Or write your own:</label>
-              <Textarea
-                placeholder="Write a kind message to brighten someone's day..."
-                value={kindnessMessage}
-                onChange={(e) => setKindnessMessage(e.target.value)}
-                className="rounded-xl resize-none border-2"
-                rows={3}
-              />
-            </div>
-
-            {/* Sticker Selection */}
-            <div>
-              <label className="text-sm font-medium mb-2 block">Choose a sticker:</label>
-              <div className="flex gap-2 flex-wrap">
-                {kindStickers.map((sticker) => (
-                  <button
-                    key={sticker}
-                    onClick={() => setSelectedSticker(sticker)}
-                    className={`w-12 h-12 rounded-xl text-xl hover:scale-110 transition-transform ${
-                      selectedSticker === sticker
-                        ? 'bg-primary/20 ring-2 ring-primary'
-                        : 'bg-muted/50 hover:bg-muted'
-                    }`}
-                  >
-                    {sticker}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Send Button */}
-            <Button
-              onClick={sendKindness}
-              disabled={!kindnessMessage.trim()}
-              className="w-full rounded-xl bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90"
-              size="lg"
-            >
-              <Send className="w-4 h-4 mr-2" />
-              Send Kindness Anonymously
-            </Button>
-          </CardContent>
-        </Card>
-
-        {/* Received Kindness */}
-        <Card className="ripple-card">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-accent" />
-              Kindness You've Received
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {receivedKindness.map((kindness) => (
-              <div key={kindness.id} className="border-l-4 border-accent rounded-xl bg-accent/10 p-4">
-                <div className="flex items-start justify-between mb-2">
-                  <span className="text-2xl">{kindness.sticker}</span>
-                  <span className="text-sm text-muted-foreground">{kindness.timeAgo}</span>
+        {selectedTab === 'send' && (
+          <div className="space-y-6">
+            {/* Send Kindness Card */}
+            <Card className="ripple-card">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Sparkles className="w-5 h-5 text-accent" />
+                  Create a Kindness Ripple
+                </CardTitle>
+                <CardDescription>
+                  Send anonymous love and positivity to brighten someone's day ✨
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                {/* Message Input */}
+                <div className="space-y-3">
+                  <label className="text-sm font-medium">Your Kind Message</label>
+                  <textarea
+                    placeholder="Write something heartwarming and uplifting... 💕"
+                    value={kindnessMessage}
+                    onChange={(e) => setKindnessMessage(e.target.value)}
+                    className="w-full h-32 p-4 rounded-2xl border-2 border-muted bg-card/50 backdrop-blur-sm resize-none text-base"
+                    maxLength={280}
+                  />
+                  <p className="text-xs text-muted-foreground text-right">
+                    {kindnessMessage.length}/280 characters
+                  </p>
                 </div>
-                
-                <p className="font-medium mb-3">{kindness.message}</p>
-                
-                <div className="flex items-center justify-between">
-                  <Button
-                    onClick={() => rippleForward(kindness.id)}
-                    size="sm"
-                    variant="outline"
-                    className="rounded-xl border-accent text-accent hover:bg-accent hover:text-accent-foreground"
-                  >
-                    <RefreshCw className="w-3 h-3 mr-1" />
-                    Ripple Forward
-                  </Button>
-                  
-                  <div className="flex items-center gap-1 text-sm text-muted-foreground">
-                    <Star className="w-3 h-3" />
-                    {kindness.ripples} ripples
+
+                {/* Kindness Templates */}
+                <div className="space-y-3">
+                  <label className="text-sm font-medium">Quick Templates</label>
+                  <div className="grid grid-cols-1 gap-2">
+                    {kindnessTemplates.map((template, index) => (
+                      <Button
+                        key={index}
+                        variant="outline"
+                        className="text-left h-auto p-3 rounded-2xl hover:bg-primary/5 hover:border-primary/30"
+                        onClick={() => useTemplate(template)}
+                      >
+                        {template}
+                      </Button>
+                    ))}
                   </div>
                 </div>
-              </div>
+
+                {/* Sticker Selection */}
+                <div className="space-y-3">
+                  <label className="text-sm font-medium">Add Stickers (optional)</label>
+                  <div className="grid grid-cols-8 gap-2">
+                    {kindnessStickers.map((sticker) => (
+                      <button
+                        key={sticker}
+                        onClick={() => handleStickerToggle(sticker)}
+                        className={`w-12 h-12 rounded-2xl text-2xl hover:scale-110 transition-all ${
+                          selectedStickers.includes(sticker)
+                            ? 'bg-primary/20 ring-2 ring-primary'
+                            : 'bg-muted/50 hover:bg-muted'
+                        }`}
+                      >
+                        {sticker}
+                      </button>
+                    ))}
+                  </div>
+                  {selectedStickers.length > 0 && (
+                    <div className="flex flex-wrap gap-2 mt-3">
+                      {selectedStickers.map((sticker, index) => (
+                        <Badge key={index} variant="secondary" className="text-lg px-3 py-1">
+                          {sticker}
+                        </Badge>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Send Button */}
+                <Button
+                  onClick={handleSendKindness}
+                  disabled={!kindnessMessage.trim() && selectedStickers.length === 0}
+                  className="w-full h-12 rounded-2xl bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-lg font-medium"
+                  size="lg"
+                >
+                  <Heart className="w-5 h-5 mr-2" />
+                  Send Kindness Ripple 🌊
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* Stats Card */}
+            <Card className="ripple-card">
+              <CardContent className="p-6">
+                <div className="grid grid-cols-3 gap-4 text-center">
+                  <div>
+                    <div className="text-2xl font-bold text-primary">12</div>
+                    <div className="text-sm text-muted-foreground">Sent Today</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-accent">48</div>
+                    <div className="text-sm text-muted-foreground">Total Sent</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-secondary">156</div>
+                    <div className="text-sm text-muted-foreground">Ripples Created</div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {selectedTab === 'received' && (
+          <div className="space-y-4">
+            <div className="text-center py-4">
+              <h3 className="text-lg font-medium mb-2">Your Kindness Collection 💝</h3>
+              <p className="text-muted-foreground text-sm">
+                Beautiful messages sent your way by our amazing community
+              </p>
+            </div>
+
+            {receivedKindness.map((kindness) => (
+              <Card key={kindness.id} className="ripple-card ripple-hover">
+                <CardContent className="p-6">
+                  <div className="space-y-4">
+                    {/* Message */}
+                    <div className="bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl p-4 border border-primary/20">
+                      <p className="text-base italic">"{kindness.message}"</p>
+                    </div>
+
+                    {/* Stickers */}
+                    {kindness.stickers.length > 0 && (
+                      <div className="flex gap-2">
+                        {kindness.stickers.map((sticker, index) => (
+                          <span key={index} className="text-2xl">
+                            {sticker}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Footer */}
+                    <div className="flex items-center justify-between pt-2 border-t border-border/50">
+                      <span className="text-sm text-muted-foreground">
+                        {kindness.timestamp}
+                      </span>
+                      {kindness.canRipple && (
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="rounded-full"
+                          onClick={() => handleRippleForward(kindness.id)}
+                        >
+                          <RefreshCw className="w-4 h-4 mr-1" />
+                          Ripple Forward
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             ))}
-          </CardContent>
-        </Card>
+          </div>
+        )}
       </div>
 
       <RippleNavigation />
