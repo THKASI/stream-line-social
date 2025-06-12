@@ -1,124 +1,129 @@
 
-import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
-import { MessageCircle, Heart, Users, Zap } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Heart, Users, MessageCircle, Sparkles, Moon, Sun } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const Index = () => {
   const { isAuthenticated } = useAuth();
 
-  const features = [
-    {
-      icon: MessageCircle,
-      title: 'Connect & Share',
-      description: 'Share your thoughts and connect with friends around the world.'
-    },
-    {
-      icon: Heart,
-      title: 'Engage & Interact',
-      description: 'Like, comment, and engage with content that matters to you.'
-    },
-    {
-      icon: Users,
-      title: 'Build Communities',
-      description: 'Follow others and build meaningful connections.'
-    },
-    {
-      icon: Zap,
-      title: 'Real-time Updates',
-      description: 'Stay updated with instant notifications and live feeds.'
-    }
-  ];
-
-  return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <div className="relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <div className="text-center">
-            <h1 className="text-6xl md:text-8xl font-bold mb-6">
-              <span className="gradient-text">SocialApp</span>
-            </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Connect, share, and discover amazing content with people around the world.
+  if (isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 dark:from-gray-900 dark:via-purple-900 dark:to-blue-900">
+        <div className="container mx-auto px-4 py-16 text-center">
+          <div className="max-w-4xl mx-auto">
+            <div className="flex items-center justify-center gap-3 mb-8">
+              <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
+                <Heart className="w-6 h-6 text-white" />
+              </div>
+              <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                Bondle
+              </h1>
+            </div>
+            
+            <p className="text-xl text-gray-600 dark:text-gray-300 mb-8">
+              Welcome back! Ready to bond through moments, moods, and messages?
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              {isAuthenticated ? (
-                <Link to="/feed">
-                  <Button size="lg" className="animate-pulse-glow">
-                    Go to Feed
-                  </Button>
-                </Link>
-              ) : (
-                <>
-                  <Link to="/register">
-                    <Button size="lg" className="animate-pulse-glow">
-                      Get Started
-                    </Button>
-                  </Link>
-                  <Link to="/login">
-                    <Button variant="outline" size="lg">
-                      Sign In
-                    </Button>
-                  </Link>
-                </>
-              )}
+            <div className="grid md:grid-cols-2 gap-4 mb-8">
+              <Link to="/feed">
+                <Button size="lg" className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600">
+                  Go to Feed
+                </Button>
+              </Link>
+              <Link to="/explore">
+                <Button size="lg" variant="outline" className="w-full">
+                  Explore
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
-
-        {/* Floating Elements */}
-        <div className="absolute top-20 left-10 w-20 h-20 bg-primary/20 rounded-full blur-xl animate-float"></div>
-        <div className="absolute top-40 right-20 w-32 h-32 bg-accent/20 rounded-full blur-xl animate-float" style={{ animationDelay: '2s' }}></div>
-        <div className="absolute bottom-20 left-1/4 w-16 h-16 bg-secondary/20 rounded-full blur-xl animate-float" style={{ animationDelay: '4s' }}></div>
       </div>
+    );
+  }
 
-      {/* Features Section */}
-      <div className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4">Why Choose SocialApp?</h2>
-            <p className="text-xl text-muted-foreground">
-              Experience social media like never before
-            </p>
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 dark:from-gray-900 dark:via-purple-900 dark:to-blue-900">
+      <div className="container mx-auto px-4 py-16">
+        <div className="max-w-4xl mx-auto text-center">
+          <div className="flex items-center justify-center gap-3 mb-8">
+            <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
+              <Heart className="w-8 h-8 text-white" />
+            </div>
+            <h1 className="text-5xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+              Bondle
+            </h1>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {features.map((feature, index) => {
-              const Icon = feature.icon;
-              return (
-                <div
-                  key={index}
-                  className="glass rounded-2xl p-6 text-center hover-lift transition-all duration-300"
-                >
-                  <div className="inline-flex items-center justify-center w-12 h-12 bg-primary rounded-xl mb-4">
-                    <Icon className="h-6 w-6 text-primary-foreground" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
-                  <p className="text-muted-foreground">{feature.description}</p>
+          
+          <p className="text-xl text-gray-600 dark:text-gray-300 mb-12">
+            Bond through moments, moods, and messages. 
+            <br />
+            The social app that understands your emotions.
+          </p>
+          
+          <div className="grid md:grid-cols-3 gap-8 mb-12">
+            <Card className="border-none shadow-lg bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm">
+              <CardHeader>
+                <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Sparkles className="w-6 h-6 text-purple-600 dark:text-purple-400" />
                 </div>
-              );
-            })}
+                <CardTitle className="text-purple-600 dark:text-purple-400">MoodMesh</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription>
+                  Share your mood, visualize your emotional timeline, and connect with others who feel the same way.
+                </CardDescription>
+              </CardContent>
+            </Card>
+            
+            <Card className="border-none shadow-lg bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm">
+              <CardHeader>
+                <div className="w-12 h-12 bg-pink-100 dark:bg-pink-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Users className="w-6 h-6 text-pink-600 dark:text-pink-400" />
+                </div>
+                <CardTitle className="text-pink-600 dark:text-pink-400">Bond Circles</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription>
+                  Create intimate spaces with your closest friends for private sharing and deeper connections.
+                </CardDescription>
+              </CardContent>
+            </Card>
+            
+            <Card className="border-none shadow-lg bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm">
+              <CardHeader>
+                <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <MessageCircle className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+                </div>
+                <CardTitle className="text-blue-600 dark:text-blue-400">Real-time Chat</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription>
+                  Instant messaging with voice notes, emoji reactions, and typing indicators.
+                </CardDescription>
+              </CardContent>
+            </Card>
           </div>
-        </div>
-      </div>
-
-      {/* CTA Section */}
-      <div className="py-20">
-        <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-          <div className="glass rounded-3xl p-12">
-            <h2 className="text-4xl font-bold mb-4">Ready to Get Started?</h2>
-            <p className="text-xl text-muted-foreground mb-8">
-              Join thousands of users already connecting on SocialApp
-            </p>
-            {!isAuthenticated && (
+          
+          <div className="space-y-4">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/register">
-                <Button size="lg" className="animate-pulse-glow">
-                  Create Your Account
+                <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600">
+                  Join Bondle
                 </Button>
               </Link>
-            )}
+              <Link to="/login">
+                <Button size="lg" variant="outline" className="w-full sm:w-auto">
+                  Sign In
+                </Button>
+              </Link>
+            </div>
+            
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              Start bonding through moments, moods, and messages today.
+            </p>
           </div>
         </div>
       </div>

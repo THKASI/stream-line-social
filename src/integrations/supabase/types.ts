@@ -9,16 +9,411 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
-      [_ in never]: never
+      activities: {
+        Row: {
+          actor_id: string | null
+          created_at: string | null
+          id: string
+          post_id: string | null
+          type: Database["public"]["Enums"]["interaction_type"]
+          user_id: string | null
+        }
+        Insert: {
+          actor_id?: string | null
+          created_at?: string | null
+          id?: string
+          post_id?: string | null
+          type: Database["public"]["Enums"]["interaction_type"]
+          user_id?: string | null
+        }
+        Update: {
+          actor_id?: string | null
+          created_at?: string | null
+          id?: string
+          post_id?: string | null
+          type?: Database["public"]["Enums"]["interaction_type"]
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "activities_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "activities_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "activities_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bond_circles: {
+        Row: {
+          created_at: string | null
+          id: string
+          member_id: string | null
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          member_id?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          member_id?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bond_circles_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bond_circles_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      comments: {
+        Row: {
+          content: string
+          created_at: string | null
+          id: string
+          post_id: string | null
+          updated_at: string | null
+          user_id: string | null
+        }
+        Insert: {
+          content: string
+          created_at?: string | null
+          id?: string
+          post_id?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          content?: string
+          created_at?: string | null
+          id?: string
+          post_id?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comments_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comments_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      follows: {
+        Row: {
+          created_at: string | null
+          follower_id: string | null
+          following_id: string | null
+          id: string
+        }
+        Insert: {
+          created_at?: string | null
+          follower_id?: string | null
+          following_id?: string | null
+          id?: string
+        }
+        Update: {
+          created_at?: string | null
+          follower_id?: string | null
+          following_id?: string | null
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "follows_follower_id_fkey"
+            columns: ["follower_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "follows_following_id_fkey"
+            columns: ["following_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      likes: {
+        Row: {
+          created_at: string | null
+          id: string
+          post_id: string | null
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          post_id?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          post_id?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "likes_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "likes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      messages: {
+        Row: {
+          content: string | null
+          created_at: string | null
+          id: string
+          is_read: boolean | null
+          media_url: string | null
+          message_type: Database["public"]["Enums"]["message_type"] | null
+          receiver_id: string | null
+          sender_id: string | null
+        }
+        Insert: {
+          content?: string | null
+          created_at?: string | null
+          id?: string
+          is_read?: boolean | null
+          media_url?: string | null
+          message_type?: Database["public"]["Enums"]["message_type"] | null
+          receiver_id?: string | null
+          sender_id?: string | null
+        }
+        Update: {
+          content?: string | null
+          created_at?: string | null
+          id?: string
+          is_read?: boolean | null
+          media_url?: string | null
+          message_type?: Database["public"]["Enums"]["message_type"] | null
+          receiver_id?: string | null
+          sender_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_receiver_id_fkey"
+            columns: ["receiver_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messages_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mood_timeline: {
+        Row: {
+          created_at: string | null
+          id: string
+          mood: Database["public"]["Enums"]["mood_type"]
+          note: string | null
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          mood: Database["public"]["Enums"]["mood_type"]
+          note?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          mood?: Database["public"]["Enums"]["mood_type"]
+          note?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mood_timeline_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      posts: {
+        Row: {
+          bond_circle_only: boolean | null
+          collaborators: string[] | null
+          comments_count: number | null
+          content: string | null
+          created_at: string | null
+          expires_at: string | null
+          id: string
+          is_story: boolean | null
+          likes_count: number | null
+          media_urls: string[] | null
+          mood: Database["public"]["Enums"]["mood_type"] | null
+          post_type: Database["public"]["Enums"]["post_type"] | null
+          updated_at: string | null
+          user_id: string | null
+        }
+        Insert: {
+          bond_circle_only?: boolean | null
+          collaborators?: string[] | null
+          comments_count?: number | null
+          content?: string | null
+          created_at?: string | null
+          expires_at?: string | null
+          id?: string
+          is_story?: boolean | null
+          likes_count?: number | null
+          media_urls?: string[] | null
+          mood?: Database["public"]["Enums"]["mood_type"] | null
+          post_type?: Database["public"]["Enums"]["post_type"] | null
+          updated_at?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          bond_circle_only?: boolean | null
+          collaborators?: string[] | null
+          comments_count?: number | null
+          content?: string | null
+          created_at?: string | null
+          expires_at?: string | null
+          id?: string
+          is_story?: boolean | null
+          likes_count?: number | null
+          media_urls?: string[] | null
+          mood?: Database["public"]["Enums"]["mood_type"] | null
+          post_type?: Database["public"]["Enums"]["post_type"] | null
+          updated_at?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "posts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          cover_image_url: string | null
+          created_at: string | null
+          current_mood: Database["public"]["Enums"]["mood_type"] | null
+          dark_mode: boolean | null
+          display_name: string
+          id: string
+          invisible_mode: boolean | null
+          updated_at: string | null
+          username: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          cover_image_url?: string | null
+          created_at?: string | null
+          current_mood?: Database["public"]["Enums"]["mood_type"] | null
+          dark_mode?: boolean | null
+          display_name: string
+          id: string
+          invisible_mode?: boolean | null
+          updated_at?: string | null
+          username: string
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          cover_image_url?: string | null
+          created_at?: string | null
+          current_mood?: Database["public"]["Enums"]["mood_type"] | null
+          dark_mode?: boolean | null
+          display_name?: string
+          id?: string
+          invisible_mode?: boolean | null
+          updated_at?: string | null
+          username?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      cleanup_expired_stories: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
     }
     Enums: {
-      [_ in never]: never
+      interaction_type: "like" | "follow" | "comment" | "mention"
+      message_type: "text" | "voice" | "emoji" | "image"
+      mood_type:
+        | "happy"
+        | "excited"
+        | "calm"
+        | "thoughtful"
+        | "stressed"
+        | "sad"
+        | "angry"
+        | "playful"
+        | "grateful"
+        | "creative"
+      post_type: "text" | "image" | "video" | "story"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -133,6 +528,22 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      interaction_type: ["like", "follow", "comment", "mention"],
+      message_type: ["text", "voice", "emoji", "image"],
+      mood_type: [
+        "happy",
+        "excited",
+        "calm",
+        "thoughtful",
+        "stressed",
+        "sad",
+        "angry",
+        "playful",
+        "grateful",
+        "creative",
+      ],
+      post_type: ["text", "image", "video", "story"],
+    },
   },
 } as const
