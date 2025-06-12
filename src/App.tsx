@@ -18,6 +18,7 @@ import RippleHome from "./pages/RippleHome";
 import RippleKindness from "./pages/RippleKindness";
 import RippleCreate from "./pages/RippleCreate";
 import RippleProfile from "./pages/RippleProfile";
+import RippleSearch from "./pages/RippleSearch";
 import GuestLogin from "./pages/GuestLogin";
 
 const queryClient = new QueryClient({
@@ -47,6 +48,8 @@ const App = () => (
             <Route path="/ripple/kindness" element={<RippleKindness />} />
             <Route path="/ripple/create" element={<RippleCreate />} />
             <Route path="/ripple/profile" element={<RippleProfile />} />
+            <Route path="/ripple/profile/:userId" element={<RippleProfile />} />
+            <Route path="/ripple/search" element={<RippleSearch />} />
             
             {/* Legacy Routes */}
             <Route path="/feed" element={

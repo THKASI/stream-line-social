@@ -1,6 +1,6 @@
-
 import { useState } from 'react';
-import { Camera, Video, Type, Heart, Image, Smile, MapPin, Tag } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Camera, Video, Type, Heart, Image, Smile, MapPin, Tag, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -27,12 +27,14 @@ const suggestedTags = [
 ];
 
 const RippleCreate = () => {
+  const navigate = useNavigate();
   const [postType, setPostType] = useState<'text' | 'photo' | 'video' | 'kindness'>('text');
   const [content, setContent] = useState('');
   const [selectedMood, setSelectedMood] = useState('');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [customTag, setCustomTag] = useState('');
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [visibility, setVisibility] = useState<'public' | 'private' | 'ripple'>('public');
 
   const handleTagToggle = (tag: string) => {
     setSelectedTags(prev => 
@@ -55,14 +57,23 @@ const RippleCreate = () => {
       content,
       mood: selectedMood,
       tags: selectedTags,
-      image: selectedImage
+      image: selectedImage,
+      visibility
     };
     console.log('Creating post:', postData);
-    // Reset form
-    setContent('');
-    setSelectedMood('');
-    setSelectedTags([]);
-    setSelectedImage(null);
+    
+    // Simulate post creation success
+    setTimeout(() => {
+      // Reset form
+      setContent('');
+      setSelectedMood('');
+      setSelectedTags([]);
+      setSelectedImage(null);
+      setVisibility('public');
+      
+      // Navigate back to home feed
+      navigate('/ripple');
+    }, 500);
   };
 
   const guestData = JSON.parse(localStorage.getItem('ripple_guest') || '{}');
@@ -72,10 +83,18 @@ const RippleCreate = () => {
       {/* Header */}
       <div className="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-border/50">
         <div className="max-w-2xl mx-auto px-4 py-6">
-          <div className="text-center">
+          <div className="flex items-center gap-3 mb-2">
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={() => navigate(-1)}
+              className="rounded-full w-10 h-10 p-0"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </Button>
             <h1 className="text-3xl font-bold ripple-gradient-text">Create & Share</h1>
-            <p className="text-muted-foreground mt-1">Express yourself and spread positivity ✨</p>
           </div>
+          <p className="text-muted-foreground ml-13">Express yourself and spread positivity ✨</p>
         </div>
       </div>
 
@@ -179,6 +198,37 @@ const RippleCreate = () => {
               <p className="text-xs text-muted-foreground text-right">
                 {content.length}/500 characters
               </p>
+            </div>
+
+            {/* Visibility Settings */}
+            <div className="space-y-3">
+              <label className="text-sm font-medium">Who can see this?</label>
+              <div className="flex gap-2">
+                <Button
+                  variant={visibility === 'public' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setVisibility('public')}
+                  className="rounded-full"
+                >
+                  🌍 Public
+                </Button>
+                <Button
+                  variant={visibility === 'private' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setVisibility('private')}
+                  className="rounded-full"
+                >
+                  🔒 Private
+                </Button>
+                <Button
+                  variant={visibility === 'ripple' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setVisibility('ripple')}
+                  className="rounded-full"
+                >
+                  💝 Ripple Only
+                </Button>
+              </div>
             </div>
 
             {/* Mood Selection */}

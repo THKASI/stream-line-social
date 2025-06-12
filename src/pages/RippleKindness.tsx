@@ -1,6 +1,6 @@
-
 import { useState } from 'react';
-import { Heart, Send, Sparkles, Gift, Star, RefreshCw } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Heart, Send, Sparkles, Gift, Star, RefreshCw, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -46,6 +46,7 @@ const receivedKindness = [
 ];
 
 const RippleKindness = () => {
+  const navigate = useNavigate();
   const [selectedTab, setSelectedTab] = useState<'send' | 'received'>('send');
   const [kindnessMessage, setKindnessMessage] = useState('');
   const [selectedStickers, setSelectedStickers] = useState<string[]>([]);
@@ -62,14 +63,22 @@ const RippleKindness = () => {
   const handleSendKindness = () => {
     if (kindnessMessage.trim() || selectedStickers.length > 0) {
       console.log('Sending kindness:', { kindnessMessage, selectedStickers, isAnonymous });
-      setKindnessMessage('');
-      setSelectedStickers([]);
-      // Show success message
+      
+      // Simulate sending success
+      setTimeout(() => {
+        setKindnessMessage('');
+        setSelectedStickers([]);
+        
+        // Show success and navigate to feed
+        navigate('/ripple');
+      }, 500);
     }
   };
 
   const handleRippleForward = (kindnessId: string) => {
     console.log('Rippling forward:', kindnessId);
+    // Navigate to create post with kindness template
+    navigate('/ripple/create');
   };
 
   const useTemplate = (template: string) => {
@@ -81,15 +90,21 @@ const RippleKindness = () => {
       {/* Header */}
       <div className="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-border/50">
         <div className="max-w-2xl mx-auto px-4 py-6">
-          <div className="text-center">
-            <div className="flex items-center justify-center gap-3 mb-2">
-              <div className="w-12 h-12 ripple-card flex items-center justify-center ripple-pulse">
-                <Heart className="w-6 h-6 text-primary" />
-              </div>
-              <h1 className="text-3xl font-bold ripple-gradient-text">Ripple Kindness</h1>
+          <div className="flex items-center gap-3 mb-2">
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={() => navigate(-1)}
+              className="rounded-full w-10 h-10 p-0"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </Button>
+            <div className="w-12 h-12 ripple-card flex items-center justify-center ripple-pulse">
+              <Heart className="w-6 h-6 text-primary" />
             </div>
-            <p className="text-muted-foreground">Spread anonymous kindness and watch it ripple through the world 🌊</p>
+            <h1 className="text-3xl font-bold ripple-gradient-text">Ripple Kindness</h1>
           </div>
+          <p className="text-muted-foreground ml-13">Spread anonymous kindness and watch it ripple through the world 🌊</p>
         </div>
       </div>
 

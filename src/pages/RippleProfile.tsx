@@ -1,6 +1,6 @@
-
 import { useState } from 'react';
-import { Settings, Heart, Star, Award, Calendar, Smile, Camera } from 'lucide-react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { Settings, Heart, Star, Award, Calendar, Smile, Camera, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -82,9 +82,23 @@ const recentPosts = [
   }
 ];
 
+const mockUserProfiles = {
+  '1': { nickname: 'SunnyVibes', avatar: '🌻', mood: '😊' },
+  '2': { nickname: 'MoonBeam', avatar: '🌙', mood: '😌' },
+  '3': { nickname: 'FlowerPower', avatar: '🌸', mood: '🌺' },
+  '4': { nickname: 'CozyKitty', avatar: '🐱', mood: '😸' }
+};
+
 const RippleProfile = () => {
+  const { userId } = useParams();
+  const navigate = useNavigate();
   const [selectedTab, setSelectedTab] = useState<'overview' | 'mood' | 'badges' | 'posts'>('overview');
   const guestData = JSON.parse(localStorage.getItem('ripple_guest') || '{}');
+
+  const isOwnProfile = !userId;
+  const profileData = isOwnProfile 
+    ? guestData 
+    : mockUserProfiles[userId as keyof typeof mockUserProfiles];
 
   const stats = {
     ripplesSent: 156,
@@ -93,17 +107,49 @@ const RippleProfile = () => {
     daysActive: 18
   };
 
+  if (!profileData && !isOwnProfile) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <div className="text-6xl mb-4">🔍</div>
+          <h2 className="text-xl font-semibold mb-2">Profile not found</h2>
+          <p className="text-muted-foreground mb-4">This user might not exist or has left our community</p>
+          <Button onClick={() => navigate('/ripple')} className="rounded-2xl">
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back to Home
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background pb-24">
       {/* Header */}
       <div className="bg-gradient-to-br from-primary/10 via-accent/10 to-secondary/10">
         <div className="max-w-2xl mx-auto px-4 py-8">
           <div className="flex items-center justify-between mb-6">
-            <h1 className="text-2xl font-bold">My Profile</h1>
-            <Button variant="outline" size="sm" className="rounded-full">
-              <Settings className="w-4 h-4 mr-2" />
-              Settings
-            </Button>
+            <div className="flex items-center gap-3">
+              {!isOwnProfile && (
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  onClick={() => navigate(-1)}
+                  className="rounded-full w-10 h-10 p-0"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                </Button>
+              )}
+              <h1 className="text-2xl font-bold">
+                {isOwnProfile ? 'My Profile' : `${profileData.nickname}'s Profile`}
+              </h1>
+            </div>
+            {isOwnProfile && (
+              <Button variant="outline" size="sm" className="rounded-full">
+                <Settings className="w-4 h-4 mr-2" />
+                Settings
+              </Button>
+            )}
           </div>
 
           {/* Profile Card */}
@@ -112,21 +158,25 @@ const RippleProfile = () => {
               <div className="flex items-center gap-4 mb-6">
                 <Avatar className="w-20 h-20">
                   <AvatarFallback className="text-4xl bg-gradient-to-br from-primary/20 to-accent/20">
-                    {guestData.avatar || '🌟'}
+                    {profileData.avatar || '🌟'}
                   </AvatarFallback>
                 </Avatar>
                 <div className="flex-1">
-                  <h2 className="text-2xl font-bold">{guestData.nickname || 'Kindness Explorer'}</h2>
-                  <p className="text-muted-foreground">Spreading joy since {new Date(guestData.joinedAt || new Date()).toLocaleDateString()}</p>
+                  <h2 className="text-2xl font-bold">{profileData.nickname || 'Kindness Explorer'}</h2>
+                  <p className="text-muted-foreground">
+                    Spreading joy since {new Date(profileData.joinedAt || new Date()).toLocaleDateString()}
+                  </p>
                   <div className="flex items-center gap-2 mt-2">
                     <span className="text-2xl">{moodHistory[0]?.mood}</span>
                     <span className="text-sm text-muted-foreground">Current mood</span>
                   </div>
                 </div>
-                <Button variant="outline" size="sm" className="rounded-full">
-                  <Camera className="w-4 h-4 mr-2" />
-                  Edit
-                </Button>
+                {isOwnProfile && (
+                  <Button variant="outline" size="sm" className="rounded-full">
+                    <Camera className="w-4 h-4 mr-2" />
+                    Edit
+                  </Button>
+                )}
               </div>
 
               {/* Quick Stats */}

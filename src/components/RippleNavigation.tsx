@@ -1,7 +1,7 @@
 
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Home, Heart, Plus, User } from 'lucide-react';
+import { Home, Heart, Plus, User, Search } from 'lucide-react';
 
 const RippleNavigation = () => {
   const navigate = useNavigate();
@@ -11,6 +11,7 @@ const RippleNavigation = () => {
     { icon: Home, label: 'Home', path: '/ripple', emoji: '🏠' },
     { icon: Heart, label: 'Kindness', path: '/ripple/kindness', emoji: '💝' },
     { icon: Plus, label: 'Create', path: '/ripple/create', emoji: '✨' },
+    { icon: Search, label: 'Search', path: '/ripple/search', emoji: '🔍' },
     { icon: User, label: 'Profile', path: '/ripple/profile', emoji: '👤' },
   ];
 
