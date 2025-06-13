@@ -4,6 +4,7 @@ import { useParams } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import Layout from '@/components/Layout';
+import EditProfileDialog from '@/components/EditProfileDialog';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -135,10 +136,12 @@ const Profile = () => {
 
               <div className="flex gap-2">
                 {isOwnProfile ? (
-                  <Button variant="outline">
-                    <Settings className="w-4 h-4 mr-2" />
-                    Edit Profile
-                  </Button>
+                  <EditProfileDialog>
+                    <Button variant="outline">
+                      <Settings className="w-4 h-4 mr-2" />
+                      Edit Profile
+                    </Button>
+                  </EditProfileDialog>
                 ) : (
                   <>
                     <Button variant={isFollowing ? "outline" : "default"}>
