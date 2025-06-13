@@ -20,6 +20,7 @@ import RippleCreate from "./pages/RippleCreate";
 import RippleProfile from "./pages/RippleProfile";
 import RippleSearch from "./pages/RippleSearch";
 import GuestLogin from "./pages/GuestLogin";
+import { useEffect } from "react";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -30,54 +31,61 @@ const queryClient = new QueryClient({
   },
 });
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <AuthProvider>
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/guest-login" element={<GuestLogin />} />
-            
-            {/* Ripple App Routes */}
-            <Route path="/ripple" element={<RippleHome />} />
-            <Route path="/ripple/kindness" element={<RippleKindness />} />
-            <Route path="/ripple/create" element={<RippleCreate />} />
-            <Route path="/ripple/profile" element={<RippleProfile />} />
-            <Route path="/ripple/profile/:userId" element={<RippleProfile />} />
-            <Route path="/ripple/search" element={<RippleSearch />} />
-            
-            {/* Legacy Routes */}
-            <Route path="/feed" element={
-              <ProtectedRoute>
-                <Feed />
-              </ProtectedRoute>
-            } />
-            <Route path="/explore" element={
-              <ProtectedRoute>
-                <Explore />
-              </ProtectedRoute>
-            } />
-            <Route path="/profile/:userId?" element={
-              <ProtectedRoute>
-                <Profile />
-              </ProtectedRoute>
-            } />
-            <Route path="/settings" element={
-              <ProtectedRoute>
-                <Settings />
-              </ProtectedRoute>
-            } />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
-      </AuthProvider>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+const App = () => {
+  useEffect(() => {
+    // Apply dark theme by default
+    document.documentElement.classList.add('dark');
+  }, []);
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <AuthProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+              <Route path="/guest-login" element={<GuestLogin />} />
+              
+              {/* Ripple App Routes */}
+              <Route path="/ripple" element={<RippleHome />} />
+              <Route path="/ripple/kindness" element={<RippleKindness />} />
+              <Route path="/ripple/create" element={<RippleCreate />} />
+              <Route path="/ripple/profile" element={<RippleProfile />} />
+              <Route path="/ripple/profile/:userId" element={<RippleProfile />} />
+              <Route path="/ripple/search" element={<RippleSearch />} />
+              
+              {/* Legacy Routes */}
+              <Route path="/feed" element={
+                <ProtectedRoute>
+                  <Feed />
+                </ProtectedRoute>
+              } />
+              <Route path="/explore" element={
+                <ProtectedRoute>
+                  <Explore />
+                </ProtectedRoute>
+              } />
+              <Route path="/profile/:userId?" element={
+                <ProtectedRoute>
+                  <Profile />
+                </ProtectedRoute>
+              } />
+              <Route path="/settings" element={
+                <ProtectedRoute>
+                  <Settings />
+                </ProtectedRoute>
+              } />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </BrowserRouter>
+        </AuthProvider>
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+};
 
 export default App;
